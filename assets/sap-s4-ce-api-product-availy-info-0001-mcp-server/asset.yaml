@@ -1,0 +1,21 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+
+metadata:
+  name: sap-s4-ce-api-product-availy-info-0001-mcp-server
+  description: Exposes SAP S/4HANA Product Availability Info OData API as read-only MCP tools for checking stock and availability.
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+  apiSpec: mcp-translation/api-spec.edmx
+
+provides:
+  apis:
+    - name: sap-s4-ce-api-product-availy-info-0001-mcp-server
+      kind: mcp-server
+      ordId: customer.build:apiResource:sales-delivery-risk-52432.sap-s4-ce-api-product-availy-info-0001-mcp-server:v1
+
+requires:
+  - name: CE_API_PRODUCT_AVAILY_INFO_0001
+    kind: api
+    ordId: sap.s4:apiResource:CE_API_PRODUCT_AVAILY_INFO_0001:v1

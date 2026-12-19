@@ -1,0 +1,51 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+
+metadata:
+  name: delivery-risk-agent
+  description: AI agent that evaluates delivery risk for S/4HANA sales orders by checking stock availability per line item, verifying inbound warehouse shipments, risk-rating each line, and escalating unfulfillable lines to the Procurement Team via email — read-only with human-in-the-loop guardrails.
+  version: 1.0.0
+
+provides:
+  apis:
+    - name: delivery-risk-agent
+      kind: a2a
+      ordId: customer.build:apiResource:sales-delivery-risk-52432.delivery-risk-agent:v1
+
+requires:
+  - name: sap-s4-ce-salesorder-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:sales-delivery-risk-52432.sap-s4-ce-salesorder-0001-mcp-server:v1
+  - name: sap-s4-ce-api-product-availy-info-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:sales-delivery-risk-52432.sap-s4-ce-api-product-availy-info-0001-mcp-server:v1
+  - name: sap-s4-ce-apiavailtopromisecheck-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:sales-delivery-risk-52432.sap-s4-ce-apiavailtopromisecheck-0001-mcp-server:v1
+  - name: sap-s4-warehouseinbounddelivery-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:sales-delivery-risk-52432.sap-s4-warehouseinbounddelivery-0001-mcp-server:v1
+
+container:
+  buildPath: .
+  port: 5000
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

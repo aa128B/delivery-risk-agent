@@ -1,0 +1,714 @@
+{
+  "servers": {
+    "sap-s4-ce-salesorder-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "SAP S/4HANA Sales Order OData API — read-only access to sales order headers and line items",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string", "description": "Filter metadata sections"}
+            },
+            "required": []
+          },
+          "mock_response": {"metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"4.0\"/>"}
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "description": "Batch requests"}
+            },
+            "required": []
+          },
+          "mock_response": {"responses": []}
+        },
+        "list_salesorder_for_sap_self": {
+          "description": "Retrieve a list of sales orders",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$top": {"type": "string", "description": "Max number of results"},
+              "$filter": {"type": "string", "description": "OData filter expression"},
+              "$select": {"type": "string", "description": "Fields to return"},
+              "$orderby": {"type": "string", "description": "Sort order"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000001",
+                "SalesOrderType": "OR",
+                "SalesOrganization": "1000",
+                "SoldToParty": "CUST-001",
+                "RequestedDeliveryDate": "/Date(1766620800000)/",
+                "TotalNetAmount": "15000.00",
+                "TransactionCurrency": "USD",
+                "OverallDeliveryStatus": "A",
+                "CreationDate": "/Date(1763942400000)/"
+              }
+            ]
+          }
+        },
+        "get_salesorder_for_sap_self": {
+          "description": "Retrieve a single sales order by key",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SalesOrder": {"type": "string", "description": "Sales order number"}
+            },
+            "required": ["SalesOrder"]
+          },
+          "mock_response": {
+            "SalesOrder": "1000001",
+            "SalesOrderType": "OR",
+            "SalesOrganization": "1000",
+            "SoldToParty": "CUST-001",
+            "RequestedDeliveryDate": "/Date(1766620800000)/",
+            "TotalNetAmount": "15000.00",
+            "TransactionCurrency": "USD",
+            "OverallDeliveryStatus": "A",
+            "CreationDate": "/Date(1763942400000)/"
+          }
+        },
+        "list_salesorderitem_for_sap_self": {
+          "description": "Retrieve a list of sales order line items",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$top": {"type": "string"},
+              "$filter": {"type": "string"},
+              "$select": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000001",
+                "SalesOrderItem": "10",
+                "Material": "MAT-00100",
+                "Plant": "1000",
+                "StorageLocation": "0001",
+                "RequestedQuantity": "50.000",
+                "RequestedQuantityUnit": "EA",
+                "RequestedDeliveryDate": "/Date(1766620800000)/",
+                "ItemDeliveryStatus": "A",
+                "ProductAvailabilityStatus": ""
+              },
+              {
+                "SalesOrder": "1000001",
+                "SalesOrderItem": "20",
+                "Material": "MAT-00200",
+                "Plant": "1000",
+                "StorageLocation": "0001",
+                "RequestedQuantity": "100.000",
+                "RequestedQuantityUnit": "EA",
+                "RequestedDeliveryDate": "/Date(1766620800000)/",
+                "ItemDeliveryStatus": "A",
+                "ProductAvailabilityStatus": ""
+              }
+            ]
+          }
+        },
+        "get_salesorderitem_for_sap_self": {
+          "description": "Retrieve a single sales order line item by key",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SalesOrder": {"type": "string"},
+              "SalesOrderItem": {"type": "string"}
+            },
+            "required": ["SalesOrder", "SalesOrderItem"]
+          },
+          "mock_response": {
+            "SalesOrder": "1000001",
+            "SalesOrderItem": "10",
+            "Material": "MAT-00100",
+            "Plant": "1000",
+            "StorageLocation": "0001",
+            "RequestedQuantity": "50.000",
+            "RequestedQuantityUnit": "EA",
+            "RequestedDeliveryDate": "/Date(1766620800000)/",
+            "ItemDeliveryStatus": "A"
+          }
+        },
+        "list_salesorderscheduleline_for_sap_self": {
+          "description": "Retrieve a list of sales order schedule lines",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000001",
+                "SalesOrderItem": "10",
+                "ScheduleLine": "1",
+                "RequestedDeliveryDate": "/Date(1766620800000)/",
+                "ScheduleLineOrderQuantity": "50.000",
+                "ScheduleLineUnit": "EA"
+              }
+            ]
+          }
+        },
+        "get_salesorderscheduleline_for_sap_self": {
+          "description": "Retrieve a single schedule line by key",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SalesOrder": {"type": "string"},
+              "SalesOrderItem": {"type": "string"},
+              "ScheduleLine": {"type": "string"}
+            },
+            "required": ["SalesOrder", "SalesOrderItem", "ScheduleLine"]
+          },
+          "mock_response": {
+            "SalesOrder": "1000001",
+            "SalesOrderItem": "10",
+            "ScheduleLine": "1",
+            "RequestedDeliveryDate": "/Date(1766620800000)/",
+            "ScheduleLineOrderQuantity": "50.000"
+          }
+        },
+        "get_salesorder__item_for_sap_self": {
+          "description": "Retrieve a contained sales order item by key",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SalesOrder": {"type": "string"},
+              "SalesOrderItem": {"type": "string"}
+            },
+            "required": ["SalesOrder", "SalesOrderItem"]
+          },
+          "mock_response": {
+            "SalesOrder": "1000001",
+            "SalesOrderItem": "10",
+            "Material": "MAT-00100",
+            "RequestedQuantity": "50.000"
+          }
+        },
+        "get_salesorderitem__scheduleline_for_sap_self": {
+          "description": "Retrieve schedule lines for a sales order item",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SalesOrder": {"type": "string"},
+              "SalesOrderItem": {"type": "string"},
+              "ScheduleLine": {"type": "string"}
+            },
+            "required": ["SalesOrder", "SalesOrderItem", "ScheduleLine"]
+          },
+          "mock_response": {
+            "SalesOrder": "1000001",
+            "SalesOrderItem": "10",
+            "ScheduleLine": "1",
+            "RequestedDeliveryDate": "/Date(1766620800000)/",
+            "ScheduleLineOrderQuantity": "50.000"
+          }
+        }
+      }
+    },
+    "sap-s4-ce-api-product-availy-info-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "SAP S/4HANA Product Availability Info OData API — read-only stock and availability checks",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?>"}
+        },
+        "batch_for_sap_self": {
+          "description": "Batch OData operations",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"responses": []}
+        },
+        "list_productmrparea_for_sap_self": {
+          "description": "Retrieve product MRP area availability data",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"},
+              "$select": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Product": "MAT-00100",
+                "Plant": "1000",
+                "MRPArea": "1000",
+                "MRPAreaCategory": "01",
+                "SafetyStockQuantity": "10.000",
+                "MaximumStockQuantity": "500.000"
+              }
+            ]
+          }
+        },
+        "get_productmrparea_for_sap_self": {
+          "description": "Retrieve a single product MRP area record",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "MRPArea": {"type": "string"}
+            },
+            "required": ["Product", "Plant", "MRPArea"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "MRPArea": "1000",
+            "SafetyStockQuantity": "10.000",
+            "MaximumStockQuantity": "500.000"
+          }
+        },
+        "list_productstoragelocation_for_sap_self": {
+          "description": "Retrieve product storage location stock data",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"},
+              "$select": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Product": "MAT-00100",
+                "Plant": "1000",
+                "StorageLocation": "0001",
+                "InventoryStockType": "01",
+                "MatlWrhsStkQtyInMatlBaseUnit": "75.000",
+                "BaseUnit": "EA"
+              },
+              {
+                "Product": "MAT-00200",
+                "Plant": "1000",
+                "StorageLocation": "0001",
+                "InventoryStockType": "01",
+                "MatlWrhsStkQtyInMatlBaseUnit": "30.000",
+                "BaseUnit": "EA"
+              }
+            ]
+          }
+        },
+        "get_productstoragelocation_for_sap_self": {
+          "description": "Retrieve a single product storage location stock record",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "StorageLocation": {"type": "string"}
+            },
+            "required": ["Product", "Plant", "StorageLocation"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "StorageLocation": "0001",
+            "MatlWrhsStkQtyInMatlBaseUnit": "75.000",
+            "BaseUnit": "EA"
+          }
+        },
+        "ermineavailabilityatdatetme_on_sap_self_atprlvtproductmrparea": {
+          "description": "Determine availability at a specific date/time for product MRP area",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "MRPArea": {"type": "string"},
+              "CheckDate": {"type": "string"}
+            },
+            "required": ["Product", "Plant"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "AvailableQuantity": "75.000",
+            "Unit": "EA",
+            "AvailabilityDate": "/Date(1766620800000)/"
+          }
+        },
+        "ermineavailabilityofqty_on_sap_self_atprlvtproductmrparea_type": {
+          "description": "Determine availability of a specific quantity for product MRP area",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "RequestedQuantity": {"type": "string"}
+            },
+            "required": ["Product", "Plant", "RequestedQuantity"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "RequestedQuantity": "50.000",
+            "AvailableQuantity": "75.000",
+            "IsFullyAvailable": true
+          }
+        },
+        "mavailabilitytimeseries_on_sap_self_atprlvtproductmrparea_type": {
+          "description": "Get availability time series for product MRP area",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"}
+            },
+            "required": ["Product", "Plant"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Product": "MAT-00100",
+                "Plant": "1000",
+                "Date": "/Date(1766620800000)/",
+                "CumulativeAvailableQuantity": "75.000"
+              }
+            ]
+          }
+        },
+        "ermineavailabilityatdatetme_on_sap_self_atprlvtproductstorloc": {
+          "description": "Determine availability at a specific date/time for storage location",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "StorageLocation": {"type": "string"},
+              "CheckDate": {"type": "string"}
+            },
+            "required": ["Product", "Plant", "StorageLocation"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "StorageLocation": "0001",
+            "AvailableQuantity": "75.000",
+            "Unit": "EA"
+          }
+        },
+        "ermineavailabilityofqty_on_sap_self_atprlvtproductstorloc_type": {
+          "description": "Determine availability of quantity for storage location",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "StorageLocation": {"type": "string"},
+              "RequestedQuantity": {"type": "string"}
+            },
+            "required": ["Product", "Plant"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "StorageLocation": "0001",
+            "IsFullyAvailable": true,
+            "AvailableQuantity": "75.000"
+          }
+        },
+        "mavailabilitytimeseries_on_sap_self_atprlvtproductstorloc_type": {
+          "description": "Get availability time series for storage location",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "StorageLocation": {"type": "string"}
+            },
+            "required": ["Product", "Plant"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Product": "MAT-00100",
+                "Plant": "1000",
+                "StorageLocation": "0001",
+                "CumulativeAvailableQuantity": "75.000"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sap-s4-ce-apiavailtopromisecheck-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "SAP S/4HANA Advanced ATP (Available-to-Promise) Check API — availability confirmation per product/plant",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?>"}
+        },
+        "batch_for_sap_self": {
+          "description": "Batch OData operations",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"responses": []}
+        },
+        "list_rlvtproductplant_for_sap_self": {
+          "description": "Retrieve relevant product/plant combinations for ATP check",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Product": "MAT-00100",
+                "Plant": "1000",
+                "AvailabilityCheckType": "01"
+              }
+            ]
+          }
+        },
+        "get_rlvtproductplant_for_sap_self": {
+          "description": "Retrieve a single product/plant ATP record",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"}
+            },
+            "required": ["Product", "Plant"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "AvailabilityCheckType": "01",
+            "AvailableQuantity": "75.000"
+          }
+        },
+        "count_rlvtproductplant_for_sap_self": {
+          "description": "Count relevant product/plant records",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {"count": 2}
+        },
+        "action_checkavailabilitywithoutresvn_on_sap_self_atpchkrlvtprodu": {
+          "description": "Check availability without reservation for a product/plant",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Product": {"type": "string"},
+              "Plant": {"type": "string"},
+              "RequestedQuantity": {"type": "string"},
+              "RequestedDeliveryDate": {"type": "string"}
+            },
+            "required": ["Product", "Plant", "RequestedQuantity"]
+          },
+          "mock_response": {
+            "Product": "MAT-00100",
+            "Plant": "1000",
+            "RequestedQuantity": "50.000",
+            "ConfirmedQuantity": "50.000",
+            "AvailabilityDate": "/Date(1766620800000)/",
+            "IsFullyConfirmed": true
+          }
+        }
+      }
+    },
+    "sap-s4-warehouseinbounddelivery-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "SAP S/4HANA Warehouse Inbound Delivery OData API — read-only access to inbound deliveries",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?>"}
+        },
+        "batch_for_sap_self": {
+          "description": "Batch OData operations",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"responses": []}
+        },
+        "list_whseinbounddeliveryhead_for_sap_self": {
+          "description": "Retrieve a list of warehouse inbound delivery headers",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"},
+              "$select": {"type": "string"},
+              "$orderby": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "WarehouseNumber": "001",
+                "DeliveryDocument": "1800000001",
+                "DeliveryDocumentType": "WHSE",
+                "GoodsReceiptDate": "/Date(1766534400000)/",
+                "DeliveryDate": "/Date(1766534400000)/",
+                "OverallGoodsMovementStatus": "A",
+                "Supplier": "VEND-001"
+              },
+              {
+                "WarehouseNumber": "001",
+                "DeliveryDocument": "1800000002",
+                "DeliveryDocumentType": "WHSE",
+                "GoodsReceiptDate": "/Date(1766620800000)/",
+                "DeliveryDate": "/Date(1766620800000)/",
+                "OverallGoodsMovementStatus": "A",
+                "Supplier": "VEND-002"
+              }
+            ]
+          }
+        },
+        "get_whseinbounddeliveryhead_for_sap_self": {
+          "description": "Retrieve a single warehouse inbound delivery header",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "WarehouseNumber": {"type": "string"},
+              "DeliveryDocument": {"type": "string"}
+            },
+            "required": ["WarehouseNumber", "DeliveryDocument"]
+          },
+          "mock_response": {
+            "WarehouseNumber": "001",
+            "DeliveryDocument": "1800000001",
+            "GoodsReceiptDate": "/Date(1766534400000)/",
+            "OverallGoodsMovementStatus": "A"
+          }
+        },
+        "list_whseinbounddeliveryitem_for_sap_self": {
+          "description": "Retrieve a list of warehouse inbound delivery items",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"},
+              "$select": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "WarehouseNumber": "001",
+                "DeliveryDocument": "1800000001",
+                "DeliveryDocumentItem": "10",
+                "Product": "MAT-00200",
+                "Plant": "1000",
+                "StorageLocation": "0001",
+                "ActualDeliveryQuantity": "120.000",
+                "DeliveryQuantityUnit": "EA",
+                "GoodsReceiptDate": "/Date(1766534400000)/",
+                "StockType": "01"
+              }
+            ]
+          }
+        },
+        "get_whseinbounddeliveryitem_for_sap_self": {
+          "description": "Retrieve a single warehouse inbound delivery item",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "WarehouseNumber": {"type": "string"},
+              "DeliveryDocument": {"type": "string"},
+              "DeliveryDocumentItem": {"type": "string"}
+            },
+            "required": ["WarehouseNumber", "DeliveryDocument", "DeliveryDocumentItem"]
+          },
+          "mock_response": {
+            "WarehouseNumber": "001",
+            "DeliveryDocument": "1800000001",
+            "DeliveryDocumentItem": "10",
+            "Product": "MAT-00200",
+            "Plant": "1000",
+            "ActualDeliveryQuantity": "120.000",
+            "GoodsReceiptDate": "/Date(1766534400000)/"
+          }
+        },
+        "list_whseinbounddeliveryhead__whseinbdeliveryitem_for_sap_self": {
+          "description": "Retrieve inbound delivery items for a specific header",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "WarehouseNumber": {"type": "string"},
+              "DeliveryDocument": {"type": "string"},
+              "$filter": {"type": "string"},
+              "$top": {"type": "string"}
+            },
+            "required": ["WarehouseNumber", "DeliveryDocument"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "WarehouseNumber": "001",
+                "DeliveryDocument": "1800000001",
+                "DeliveryDocumentItem": "10",
+                "Product": "MAT-00200",
+                "ActualDeliveryQuantity": "120.000",
+                "GoodsReceiptDate": "/Date(1766534400000)/"
+              }
+            ]
+          }
+        },
+        "get_whseinbounddeliveryhead__whseinbdeliveryitem_for_sap_self": {
+          "description": "Retrieve a single inbound delivery item for a specific header",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "WarehouseNumber": {"type": "string"},
+              "DeliveryDocument": {"type": "string"},
+              "DeliveryDocumentItem": {"type": "string"}
+            },
+            "required": ["WarehouseNumber", "DeliveryDocument", "DeliveryDocumentItem"]
+          },
+          "mock_response": {
+            "WarehouseNumber": "001",
+            "DeliveryDocument": "1800000001",
+            "DeliveryDocumentItem": "10",
+            "Product": "MAT-00200",
+            "ActualDeliveryQuantity": "120.000"
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "delivery-risk-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 4,
+    "total_tools": 36,
+    "generated_from": [
+      "assets/sap-s4-ce-salesorder-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-ce-api-product-availy-info-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-ce-apiavailtopromisecheck-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-warehouseinbounddelivery-0001-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-12-19"
+  }
+}

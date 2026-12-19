@@ -1,0 +1,2767 @@
+[
+  {
+    "name": "get_metadata_sap_self",
+    "title": "get_metadata_sap_self",
+    "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+    "odataType": {
+      "metadataRequest": {},
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "batch_for_sap_self",
+    "title": "batch_for_sap_self",
+    "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+    "odataType": {
+      "batchRequest": {},
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "list_whseinbdelivitemserialnumber_for_sap_self",
+    "title": "list_WhseInbDelivItemSerialNumber_for_sap_self",
+    "description": "Retrieve a list of entities from the WhseInbDelivItemSerialNumber collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInbDelivItemSerialNumber",
+        "crudOperation": "read",
+        "parameters": [
+          {
+            "name": "filter"
+          },
+          {
+            "name": "select"
+          },
+          {
+            "name": "orderby"
+          },
+          {
+            "name": "top"
+          },
+          {
+            "name": "skip"
+          },
+          {
+            "name": "expand"
+          },
+          {
+            "name": "count"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_whseinbdelivitemserialnumber_for_sap_self",
+    "title": "get_WhseInbDelivItemSerialNumber_for_sap_self",
+    "description": "Retrieve a single entity by its key from the WhseInbDelivItemSerialNumber collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInbDelivItemSerialNumber",
+        "crudOperation": "readByKey",
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          },
+          {
+            "name": "EWMSerialNumber",
+            "newParameterName": "ewmserialnumber"
+          },
+          {
+            "name": "select"
+          },
+          {
+            "name": "expand"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "count_whseinbdelivitemserialnumber_for_sap_self",
+    "title": "count_WhseInbDelivItemSerialNumber_for_sap_self",
+    "description": "Get the total count of entities in the WhseInbDelivItemSerialNumber collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInbDelivItemSerialNumber",
+        "crudOperation": "count",
+        "parameters": [
+          {
+            "name": "filter"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_whseinbounddeliveryhead_for_sap_self",
+    "title": "list_WhseInboundDeliveryHead_for_sap_self",
+    "description": "Retrieve a list of entities from the WhseInboundDeliveryHead collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "crudOperation": "read",
+        "parameters": [
+          {
+            "name": "filter"
+          },
+          {
+            "name": "select"
+          },
+          {
+            "name": "orderby"
+          },
+          {
+            "name": "top"
+          },
+          {
+            "name": "skip"
+          },
+          {
+            "name": "expand"
+          },
+          {
+            "name": "count"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update_whseinbounddeliveryhead_for_sap_self",
+    "title": "update_WhseInboundDeliveryHead_for_sap_self",
+    "description": "Update an entity in WhseInboundDeliveryHead EntitySet in the sap_self service. Provide the key properties to identify the entity and the properties to update in the request body. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "crudOperation": "update",
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "Carrier",
+            "newParameterName": "carrier"
+          },
+          {
+            "name": "SAP__Messages",
+            "newParameterName": "sap_messages"
+          },
+          {
+            "name": "_WhseInbDeliveryItem",
+            "newParameterName": "whseinbdeliveryitem"
+          },
+          {
+            "name": "if_match"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "get_whseinbounddeliveryhead_for_sap_self",
+    "title": "get_WhseInboundDeliveryHead_for_sap_self",
+    "description": "Retrieve a single entity by its key from the WhseInboundDeliveryHead collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "crudOperation": "readByKey",
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "select"
+          },
+          {
+            "name": "expand"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "count_whseinbounddeliveryhead_for_sap_self",
+    "title": "count_WhseInboundDeliveryHead_for_sap_self",
+    "description": "Get the total count of entities in the WhseInboundDeliveryHead collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "crudOperation": "count",
+        "parameters": [
+          {
+            "name": "filter"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_whseinbounddeliveryitem_for_sap_self",
+    "title": "list_WhseInboundDeliveryItem_for_sap_self",
+    "description": "Retrieve a list of entities from the WhseInboundDeliveryItem collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "crudOperation": "read",
+        "parameters": [
+          {
+            "name": "filter"
+          },
+          {
+            "name": "select"
+          },
+          {
+            "name": "orderby"
+          },
+          {
+            "name": "top"
+          },
+          {
+            "name": "skip"
+          },
+          {
+            "name": "expand"
+          },
+          {
+            "name": "count"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update_whseinbounddeliveryitem_for_sap_self",
+    "title": "update_WhseInboundDeliveryItem_for_sap_self",
+    "description": "Update an entity in WhseInboundDeliveryItem EntitySet in the sap_self service. Provide the key properties to identify the entity and the properties to update in the request body. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "crudOperation": "update",
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          },
+          {
+            "name": "ProductQuantity",
+            "newParameterName": "productquantity"
+          },
+          {
+            "name": "QuantityUnit",
+            "newParameterName": "quantityunit"
+          },
+          {
+            "name": "GoodsMovementBin",
+            "newParameterName": "goodsmovementbin"
+          },
+          {
+            "name": "SAP__Messages",
+            "newParameterName": "sap_messages"
+          },
+          {
+            "name": "_WhseInbDeliveryHead",
+            "newParameterName": "whseinbdeliveryhead"
+          },
+          {
+            "name": "_WhseInbDeliveryItemSerialNo",
+            "newParameterName": "whseinbdeliveryitemserialno"
+          },
+          {
+            "name": "if_match"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "get_whseinbounddeliveryitem_for_sap_self",
+    "title": "get_WhseInboundDeliveryItem_for_sap_self",
+    "description": "Retrieve a single entity by its key from the WhseInboundDeliveryItem collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "crudOperation": "readByKey",
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          },
+          {
+            "name": "select"
+          },
+          {
+            "name": "expand"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "count_whseinbounddeliveryitem_for_sap_self",
+    "title": "count_WhseInboundDeliveryItem_for_sap_self",
+    "description": "Get the total count of entities in the WhseInboundDeliveryItem collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "crudOperation": "count",
+        "parameters": [
+          {
+            "name": "filter"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_whseinbounddeliveryhead__whseinbdeliveryitem_for_sap_self",
+    "title": "list_WhseInboundDeliveryHead__WhseInbDeliveryItem_for_sap_self",
+    "description": "Retrieve a collection of contained entities from the _WhseInbDeliveryItem contained entity set (accessed via navigation path: WhseInboundDeliveryHead → _WhseInbDeliveryItem) in the sap_self service. Supports OData query options for filtering, sorting, and pagination.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "crudOperation": "read",
+          "parameters": [
+            {
+              "name": "filter"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "orderby"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "skip"
+            },
+            {
+              "name": "expand"
+            },
+            {
+              "name": "count"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update_whseinbounddeliveryhead__whseinbdeliveryitem_for_sap_self",
+    "title": "update_WhseInboundDeliveryHead__WhseInbDeliveryItem_for_sap_self",
+    "description": "Update an existing entity in the contained _WhseInbDeliveryItem entity set in the sap_self service. Provide all ancestor keys, entity key, and the properties to update.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "crudOperation": "update",
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddeliveryitem"
+            },
+            {
+              "name": "ProductQuantity",
+              "newParameterName": "productquantity"
+            },
+            {
+              "name": "QuantityUnit",
+              "newParameterName": "quantityunit"
+            },
+            {
+              "name": "GoodsMovementBin",
+              "newParameterName": "goodsmovementbin"
+            },
+            {
+              "name": "SAP__Messages",
+              "newParameterName": "sap_messages"
+            },
+            {
+              "name": "_WhseInbDeliveryHead",
+              "newParameterName": "whseinbdeliveryhead"
+            },
+            {
+              "name": "_WhseInbDeliveryItemSerialNo",
+              "newParameterName": "whseinbdeliveryitemserialno"
+            },
+            {
+              "name": "if_match"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "get_whseinbounddeliveryhead__whseinbdeliveryitem_for_sap_self",
+    "title": "get_WhseInboundDeliveryHead__WhseInbDeliveryItem_for_sap_self",
+    "description": "Retrieve a single contained entity by its key from the _WhseInbDeliveryItem contained entity set in the sap_self service. Provide all ancestor and entity key values to identify the specific entity.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddeliveryitem"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "count_whseinbounddeliveryhead__whseinbdeliveryitem_for_sap_self",
+    "title": "count_WhseInboundDeliveryHead__WhseInbDeliveryItem_for_sap_self",
+    "description": "Count the number of entities in the contained _WhseInbDeliveryItem entity set in the sap_self service. Optionally use $filter to count only entities matching specific criteria.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "crudOperation": "count",
+          "parameters": []
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          },
+          {
+            "name": "filter"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_whseinbounddeliveryhead__whseinbdeliveryitem__whseinbdelive",
+    "title": "list_WhseInboundDeliveryHead__WhseInbDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Retrieve a collection of contained entities from the _WhseInbDeliveryItemSerialNo contained entity set (accessed via navigation path: WhseInboundDeliveryHead → _WhseInbDeliveryItem → _WhseInbDeliveryItemSerialNo) in the sap_self service. Supports OData query options for filtering, sorting, and pagination.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "navigationProperty": {
+            "name": "_WhseInbDeliveryItemSerialNo",
+            "crudOperation": "read",
+            "parameters": [
+              {
+                "name": "filter"
+              },
+              {
+                "name": "select"
+              },
+              {
+                "name": "orderby"
+              },
+              {
+                "name": "top"
+              },
+              {
+                "name": "skip"
+              },
+              {
+                "name": "expand"
+              },
+              {
+                "name": "count"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddeliveryitem"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update_whseinbounddeliveryhead__whseinbdeliveryitem__whseinbdeli",
+    "title": "update_WhseInboundDeliveryHead__WhseInbDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Update an existing entity in the contained _WhseInbDeliveryItemSerialNo entity set in the sap_self service. Provide all ancestor keys, entity key, and the properties to update.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "navigationProperty": {
+            "name": "_WhseInbDeliveryItemSerialNo",
+            "crudOperation": "update",
+            "parameters": [
+              {
+                "name": "EWMInboundDelivery",
+                "newParameterName": "whseinbdeliveryitemserialno_ewminbounddelivery"
+              },
+              {
+                "name": "EWMInboundDeliveryItem",
+                "newParameterName": "whseinbdeliveryitemserialno_ewminbounddeliveryitem"
+              },
+              {
+                "name": "EWMSerialNumber",
+                "newParameterName": "whseinbdeliveryitemserialno_ewmserialnumber"
+              },
+              {
+                "name": "_WhseInbDeliveryItem",
+                "newParameterName": "whseinbdeliveryitem"
+              },
+              {
+                "name": "if_match"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddeliveryitem"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "get_whseinbounddeliveryhead__whseinbdeliveryitem__whseinbdeliver",
+    "title": "get_WhseInboundDeliveryHead__WhseInbDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Retrieve a single contained entity by its key from the _WhseInbDeliveryItemSerialNo contained entity set in the sap_self service. Provide all ancestor and entity key values to identify the specific entity.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "navigationProperty": {
+            "name": "_WhseInbDeliveryItemSerialNo",
+            "crudOperation": "readByKey",
+            "parameters": [
+              {
+                "name": "EWMInboundDelivery",
+                "newParameterName": "whseinbdeliveryitemserialno_ewminbounddelivery"
+              },
+              {
+                "name": "EWMInboundDeliveryItem",
+                "newParameterName": "whseinbdeliveryitemserialno_ewminbounddeliveryitem"
+              },
+              {
+                "name": "EWMSerialNumber",
+                "newParameterName": "whseinbdeliveryitemserialno_ewmserialnumber"
+              },
+              {
+                "name": "select"
+              },
+              {
+                "name": "expand"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddeliveryitem"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "count_whseinbounddeliveryhead__whseinbdeliveryitem__whseinbdeliv",
+    "title": "count_WhseInboundDeliveryHead__WhseInbDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Count the number of entities in the contained _WhseInbDeliveryItemSerialNo entity set in the sap_self service. Optionally use $filter to count only entities matching specific criteria.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "navigationProperty": {
+            "name": "_WhseInbDeliveryItemSerialNo",
+            "crudOperation": "count",
+            "parameters": []
+          },
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem_ewminbounddeliveryitem"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryhead_ewminbounddelivery"
+          },
+          {
+            "name": "filter"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_whseinbounddeliveryitem__whseinbdeliveryitemserialno_for_sa",
+    "title": "list_WhseInboundDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Retrieve a collection of contained entities from the _WhseInbDeliveryItemSerialNo contained entity set (accessed via navigation path: WhseInboundDeliveryItem → _WhseInbDeliveryItemSerialNo) in the sap_self service. Supports OData query options for filtering, sorting, and pagination.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItemSerialNo",
+          "crudOperation": "read",
+          "parameters": [
+            {
+              "name": "filter"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "orderby"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "skip"
+            },
+            {
+              "name": "expand"
+            },
+            {
+              "name": "count"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddeliveryitem"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update_whseinbounddeliveryitem__whseinbdeliveryitemserialno_for_",
+    "title": "update_WhseInboundDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Update an existing entity in the contained _WhseInbDeliveryItemSerialNo entity set in the sap_self service. Provide all ancestor keys, entity key, and the properties to update.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItemSerialNo",
+          "crudOperation": "update",
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitemserialno_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitemserialno_ewminbounddeliveryitem"
+            },
+            {
+              "name": "EWMSerialNumber",
+              "newParameterName": "whseinbdeliveryitemserialno_ewmserialnumber"
+            },
+            {
+              "name": "_WhseInbDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem"
+            },
+            {
+              "name": "if_match"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddeliveryitem"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "get_whseinbounddeliveryitem__whseinbdeliveryitemserialno_for_sap",
+    "title": "get_WhseInboundDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Retrieve a single contained entity by its key from the _WhseInbDeliveryItemSerialNo contained entity set in the sap_self service. Provide all ancestor and entity key values to identify the specific entity.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItemSerialNo",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "EWMInboundDelivery",
+              "newParameterName": "whseinbdeliveryitemserialno_ewminbounddelivery"
+            },
+            {
+              "name": "EWMInboundDeliveryItem",
+              "newParameterName": "whseinbdeliveryitemserialno_ewminbounddeliveryitem"
+            },
+            {
+              "name": "EWMSerialNumber",
+              "newParameterName": "whseinbdeliveryitemserialno_ewmserialnumber"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddeliveryitem"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "count_whseinbounddeliveryitem__whseinbdeliveryitemserialno_for_s",
+    "title": "count_WhseInboundDeliveryItem__WhseInbDeliveryItemSerialNo_for_sap_self",
+    "description": "Count the number of entities in the contained _WhseInbDeliveryItemSerialNo entity set in the sap_self service. Optionally use $filter to count only entities matching specific criteria.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItemSerialNo",
+          "crudOperation": "count",
+          "parameters": []
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "whseinbounddeliveryitem_ewminbounddeliveryitem"
+          },
+          {
+            "name": "filter"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get__whseinbdeliveryitem_in_whseinbdelivitemserialnumber_for_sap",
+    "title": "get__WhseInbDeliveryItem_in_WhseInbDelivItemSerialNumber_for_sap_self",
+    "description": "Navigate from WhseInbDelivItemSerialNumber to the related WhseInboundDeliveryItemType entity via the '_WhseInbDeliveryItem' navigation property. Supports $select and $expand query options. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInbDelivItemSerialNumber",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          },
+          {
+            "name": "EWMSerialNumber",
+            "newParameterName": "ewmserialnumber"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update__whseinbdeliveryitem_in_whseinbdelivitemserialnumber_for_",
+    "title": "update__WhseInbDeliveryItem_in_WhseInbDelivItemSerialNumber_for_sap_self",
+    "description": "Update the WhseInboundDeliveryItemType entity navigated from WhseInbDelivItemSerialNumber via the '_WhseInbDeliveryItem' navigation property (HTTP PATCH). Provide the parent key and the properties to update. If the structure is unknown, call get_metadata_sap_self tool first.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInbDelivItemSerialNumber",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryItem",
+          "crudOperation": "update",
+          "parameters": [
+            {
+              "name": "ProductQuantity",
+              "newParameterName": "productquantity"
+            },
+            {
+              "name": "QuantityUnit",
+              "newParameterName": "quantityunit"
+            },
+            {
+              "name": "GoodsMovementBin",
+              "newParameterName": "goodsmovementbin"
+            },
+            {
+              "name": "SAP__Messages",
+              "newParameterName": "sap_messages"
+            },
+            {
+              "name": "_WhseInbDeliveryHead",
+              "newParameterName": "whseinbdeliveryhead"
+            },
+            {
+              "name": "_WhseInbDeliveryItemSerialNo",
+              "newParameterName": "whseinbdeliveryitemserialno"
+            },
+            {
+              "name": "if_match"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          },
+          {
+            "name": "EWMSerialNumber",
+            "newParameterName": "ewmserialnumber"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "get__whseinbdeliveryhead_in_whseinbounddeliveryitem_for_sap_self",
+    "title": "get__WhseInbDeliveryHead_in_WhseInboundDeliveryItem_for_sap_self",
+    "description": "Navigate from WhseInboundDeliveryItem to the related WhseInboundDeliveryHeadType entity via the '_WhseInbDeliveryHead' navigation property. Supports $select and $expand query options. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryHead",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "retry-after"
+        },
+        {
+          "name": "asyncresult"
+        },
+        {
+          "name": "odata-error"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update__whseinbdeliveryhead_in_whseinbounddeliveryitem_for_sap_s",
+    "title": "update__WhseInbDeliveryHead_in_WhseInboundDeliveryItem_for_sap_self",
+    "description": "Update the WhseInboundDeliveryHeadType entity navigated from WhseInboundDeliveryItem via the '_WhseInbDeliveryHead' navigation property (HTTP PATCH). Provide the parent key and the properties to update. If the structure is unknown, call get_metadata_sap_self tool first.",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "navigationProperty": {
+          "name": "_WhseInbDeliveryHead",
+          "crudOperation": "update",
+          "parameters": [
+            {
+              "name": "Carrier",
+              "newParameterName": "carrier"
+            },
+            {
+              "name": "SAP__Messages",
+              "newParameterName": "sap_messages"
+            },
+            {
+              "name": "_WhseInbDeliveryItem",
+              "newParameterName": "whseinbdeliveryitem"
+            },
+            {
+              "name": "if_match"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "action_postgoodsreceipt_on_sap_self_whseinbounddeliveryheadtype",
+    "title": "action_PostGoodsReceipt_on_sap_self_whseinbounddeliveryheadtype",
+    "description": "OData bound action: PostGoodsReceipt on entity SAP__self.WhseInboundDeliveryHeadType in the sap_self service",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "operation": {
+          "name": "PostGoodsReceipt",
+          "type": "action",
+          "parameters": []
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "if_match"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "location"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "action_reversegoodsreceipt_on_sap_self_whseinbounddeliveryheadty",
+    "title": "action_ReverseGoodsReceipt_on_sap_self_whseinbounddeliveryheadtype",
+    "description": "OData bound action: ReverseGoodsReceipt on entity SAP__self.WhseInboundDeliveryHeadType in the sap_self service",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryHead",
+        "operation": {
+          "name": "ReverseGoodsReceipt",
+          "type": "action",
+          "parameters": []
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "if_match"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "location"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "action_adjustdeliveryitemquantity_on_sap_self_whseinbounddeliver",
+    "title": "action_AdjustDeliveryItemQuantity_on_sap_self_whseinbounddeliveryitemtype",
+    "description": "OData bound action: AdjustDeliveryItemQuantity on entity SAP__self.WhseInboundDeliveryItemType in the sap_self service",
+    "odataType": {
+      "entitySet": {
+        "name": "WhseInboundDeliveryItem",
+        "operation": {
+          "name": "AdjustDeliveryItemQuantity",
+          "type": "action",
+          "parameters": []
+        },
+        "parameters": [
+          {
+            "name": "EWMInboundDelivery",
+            "newParameterName": "ewminbounddelivery"
+          },
+          {
+            "name": "EWMInboundDeliveryItem",
+            "newParameterName": "ewminbounddeliveryitem"
+          },
+          {
+            "name": "if_match"
+          }
+        ]
+      },
+      "responseHeaders": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "cache-control"
+        },
+        {
+          "name": "expires"
+        },
+        {
+          "name": "last-modified"
+        },
+        {
+          "name": "x-request-id"
+        },
+        {
+          "name": "x-correlation-id"
+        },
+        {
+          "name": "content-type"
+        },
+        {
+          "name": "content-encoding"
+        },
+        {
+          "name": "content-language"
+        },
+        {
+          "name": "content-length"
+        },
+        {
+          "name": "odata-version"
+        },
+        {
+          "name": "etag"
+        },
+        {
+          "name": "location"
+        },
+        {
+          "name": "preference-applied"
+        },
+        {
+          "name": "vary"
+        },
+        {
+          "name": "sap-messages"
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  }
+]

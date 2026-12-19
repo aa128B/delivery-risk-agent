@@ -1,0 +1,21 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+
+metadata:
+  name: sap-s4-warehouseinbounddelivery-0001-mcp-server
+  description: Exposes SAP S/4HANA Warehouse Inbound Delivery OData API as read-only MCP tools for checking inbound shipments.
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+  apiSpec: mcp-translation/api-spec.edmx
+
+provides:
+  apis:
+    - name: sap-s4-warehouseinbounddelivery-0001-mcp-server
+      kind: mcp-server
+      ordId: customer.build:apiResource:sales-delivery-risk-52432.sap-s4-warehouseinbounddelivery-0001-mcp-server:v1
+
+requires:
+  - name: WAREHOUSEINBOUNDDELIVERY_0001
+    kind: api
+    ordId: sap.s4:apiResource:WAREHOUSEINBOUNDDELIVERY_0001:v1
